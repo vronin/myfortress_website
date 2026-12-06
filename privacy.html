@@ -39,6 +39,7 @@
     <h1>Privacy and permissions</h1>
     <p class="lede">MyFortress is a security tool, so you should know what it reads, what it sends and why it asks for each permission.</p>
     <ul class="plain">
+      <li><a href="#short">In short</a></li>
       <li><a href="#reads">What it reads</a></li>
       <li><a href="#sends">What it sends</a></li>
       <li><a href="#permissions">What each permission is for</a></li>
@@ -50,6 +51,16 @@
 
 <section class="page-body">
   <div class="wrap narrow">
+
+    <h2 id="short">In short</h2>
+    <ul class="plain">
+      <li><strong>It checks your Mac on your Mac.</strong> Your files and its own notes stay there.</li>
+      <li><strong>It sends what you have installed only for the groups you turn on.</strong> Five online lookups send the names of installed apps or packages, sometimes with versions, to services such as OSV and Apple. The dialog that turns a group on lists them, each with a switch. It never sends your files or secrets.</li>
+      <li><strong>It changes your Mac only when you confirm.</strong> Apart from that, it adds itself to your Login Items, which you can turn off, and upgrades Homebrew packages by itself only if you turn that setting on.</li>
+      <li><strong>Few permissions.</strong> Notifications for alerts, Full Disk Access for a few checks (and for the watcher, if you install it), and your admin password only for actions that need it.</li>
+      <li><strong>The watcher is optional.</strong> It runs as root to see which programs read your secret files. It only observes.</li>
+      <li><strong>It detects, it doesn't block.</strong> Most checks run every 30 minutes, so something brief can be missed.</li>
+    </ul>
 
     <h2 id="reads">What it reads, on your Mac only</h2>
     <p>The app runs as you, not as root. It reads your Mac's settings, lists of what is installed and running, the files that start programs, browser extensions, root certificates, user accounts and the permissions you have given apps. It reads the system log of the last 24 hours for password prompts and XProtect reports. It looks through temporary folders and your home folder for programs and archives that should not be there, and through the usual project folders (such as <code>~/work</code> and <code>~/src</code>) for git hooks.</p>
