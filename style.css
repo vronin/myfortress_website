@@ -1,0 +1,562 @@
+/* MyFortress site. Plain CSS, system fonts, nothing loaded from another site. Colors are variables; the dark set is
+   chosen by the visitor's system setting. The status colors are the app's (macOS system red, orange, yellow, green). */
+
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --bg-soft: #f4f5f8;
+  --text: #1b1c1f;
+  --muted: #505359;
+  --line: #d5d8de;
+  --accent: #0a58c9;
+  --accent-text: #ffffff;
+  --focus: #0a58c9;
+  --red: #ff3b30;
+  --orange: #ff9500;
+  --yellow: #ffcc00;
+  --green: #34c759;
+  --radius: 14px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1013;
+    --bg-soft: #1a1c21;
+    --text: #eceef2;
+    --muted: #aeb2ba;
+    --line: #363942;
+    --accent: #7ab4ff;
+    --accent-text: #0b1220;
+    --focus: #9cc7ff;
+    --red: #ff453a;
+    --orange: #ff9f0a;
+    --yellow: #ffd60a;
+    --green: #30d158;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--focus);
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Header */
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  font-weight: 650;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 2rem;
+  height: 2rem;
+}
+
+.site-header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.site-header nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.25rem 0;
+  display: inline-block;
+}
+
+.site-header nav a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* Sections */
+
+section {
+  padding: 3.5rem 0;
+  scroll-margin-top: 1rem;
+}
+
+section + section {
+  border-top: 1px solid var(--line);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 6vw, 3.4rem);
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-top: 2rem;
+}
+
+p,
+ul,
+ol,
+dl {
+  margin: 0 0 1rem;
+}
+
+.lede {
+  font-size: 1.25rem;
+  color: var(--muted);
+  max-width: 40rem;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.05em 0.35em;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  margin: 0 0 1rem;
+  padding: 0.9rem 1rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+kbd {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 0.05em 0.35em;
+  background: var(--bg-soft);
+}
+
+/* Hero */
+
+.hero {
+  padding-top: 4rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin: 2rem 0 1rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 650;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  text-decoration: none;
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+/* Not a link until there is a release: it looks like a button but is flat, and says so in words. */
+.button-soon {
+  background: var(--bg-soft);
+  color: var(--text);
+  border: 2px dashed var(--muted);
+  cursor: default;
+}
+
+.requirements {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  max-width: 24rem;
+}
+
+.honest {
+  max-width: 40rem;
+  color: var(--muted);
+}
+
+/* Feature cards */
+
+.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  margin-top: 1.5rem;
+}
+
+.card {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.25rem 0.5rem;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card p:last-child,
+.card ul:last-child {
+  margin-bottom: 1rem;
+}
+
+/* The example of findings. It is built here, it is not a screenshot. */
+
+.example {
+  margin: 1.5rem 0 0;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.example figcaption {
+  font-weight: 650;
+  margin-top: 1rem;
+}
+
+.findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.finding {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.finding summary,
+.finding .summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding: 0.7rem 0.9rem;
+  font-weight: 600;
+}
+
+.finding summary {
+  cursor: pointer;
+}
+
+/* `display: flex` removes the browser's triangle, so this marker shows that a row can be opened: it points right when
+   closed and down when open. */
+.finding summary::before {
+  content: "";
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg);
+}
+
+.finding[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.finding .title {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.finding .body {
+  padding: 0 0.9rem 0.9rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.finding .body p {
+  margin: 0 0 0.5rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.1rem 0.65rem 0.1rem 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--bg-soft);
+}
+
+/* The dot is color; the words next to it say the same thing, so color is never the only sign. The dots differ in
+   shape too. */
+.badge::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  flex: none;
+  background: var(--dot);
+}
+
+.badge.red {
+  --dot: var(--red);
+}
+
+.badge.red::before {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.badge.orange {
+  --dot: var(--orange);
+}
+
+.badge.orange::before {
+  border-radius: 0;
+  transform: rotate(45deg) scale(0.85);
+}
+
+.badge.yellow {
+  --dot: var(--yellow);
+}
+
+.badge.yellow::before {
+  border-radius: 2px;
+}
+
+.badge.green {
+  --dot: var(--green);
+}
+
+.badge.green::before {
+  border-radius: 50%;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+/* Lists with room */
+
+ol.steps,
+ul.plain {
+  padding-left: 1.4rem;
+}
+
+ol.steps > li,
+ul.plain > li {
+  margin-bottom: 0.7rem;
+}
+
+/* Tables: a real table on a wide screen, stacked rows on a narrow one. */
+
+.table-wrap {
+  margin: 1rem 0 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+@media (max-width: 44rem) {
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+  }
+
+  thead {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  tr {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.4rem 0.75rem;
+    margin-bottom: 0.75rem;
+    background: var(--bg-soft);
+  }
+
+  td {
+    border: 0;
+    padding: 0.4rem 0;
+  }
+
+  td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 650;
+    color: var(--muted);
+  }
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem 0 3rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 30rem) {
+  body {
+    font-size: 1rem;
+  }
+
+  section {
+    padding: 2.5rem 0;
+  }
+
+  .hero {
+    padding-top: 2.5rem;
+  }
+
+  .button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media print {
+  .site-header nav,
+  .skip {
+    display: none;
+  }
+}

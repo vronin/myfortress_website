@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>MyFortress: see what runs on your Mac, and decide what stays</title>
+<meta name="description" content="MyFortress is a menu bar app for macOS. It shows what is installed and running on your Mac, checks your settings, and tells you when something changes.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<!--
+  This page is plain HTML and CSS. It loads nothing from other sites, and links only to files in this folder (relative
+  links, because it is served from a subfolder). checker/tests/site.rs pins that, that the host names of the lookups below match
+  docs/privacy.md (only the host names are tested, not the other words), and that every #anchor exists. A change to a lookup or a permission must be changed here too.
+-->
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="icon.svg" alt="" width="32" height="32"><span>MyFortress</span></a>
+    <nav aria-label="Page sections">
+      <ul>
+        <li><a href="#what-it-does">What it does</a></li>
+        <li><a href="#example">Example</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#trust">Trust</a></li>
+        <li><a href="#whats-new">What's new</a></li>
+        <li><a href="#uninstall">Uninstall</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>See what runs on your Mac, and decide what stays.</h1>
+    <p class="lede">MyFortress is a menu bar app for macOS. Every 30 minutes it checks what is installed, running and set up on your Mac. You approve what you trust. Then it tells you about what is new or changed.</p>
+    <div class="hero-actions">
+      <!-- No release exists yet, so this is not a link. VIC-50 (the release process) turns it into a link to the download. -->
+      <span class="button button-soon">First download coming soon</span>
+      <p class="requirements">Needs macOS 26.5 or later on a Mac with Apple silicon. This is a prototype.</p>
+    </div>
+    <p class="honest">MyFortress shows you and tells you. It does not block anything, and it is not an antivirus.</p>
+  </div>
+</section>
+
+<section id="what-it-does">
+  <div class="wrap">
+    <h2>What it does for you</h2>
+    <p class="lede">It is for people who know their Mac and want to see for themselves what is on it.</p>
+    <div class="cards">
+
+      <article class="card">
+        <h3>See what is set up, and who made it</h3>
+        <p>It lists startup items, programs that run as root, listening ports and open connections, browser extensions, root certificates, user accounts, USB and Bluetooth devices, developer packages and more. The checks come in groups, such as macOS protection, Startup and running programs, Browsers and AI tools.</p>
+        <p>Where it can read a program's signature, it shows who signed it and how sure that is. A program that is not signed says so.</p>
+      </article>
+
+      <article class="card">
+        <h3>Approve once</h3>
+        <p>Anything MyFortress can't vouch for is flagged until you have looked at it. A flag does not mean you were hacked. Often it is an app you installed or a setting you changed. Approve what you recognize, and it no longer counts as something to review. Until then it says "Not approved yet", whatever its color.</p>
+        <p>An approval covers the item as you saw it. Some changes show it again, for example a startup file that was edited, or a program that now reads another kind of secret file. Some approvals cover more than one thing, such as every port a program opens; the Approve dialog says what yours covers.</p>
+      </article>
+
+      <article class="card">
+        <h3>Hear about changes</h3>
+        <p>After you have been through a group, what you approved stays out of your way. MyFortress sends a macOS notification for events where you should say "was that you?": a password prompt, an XProtect detection, a new USB or Bluetooth device, a new program running as root, an SSH login, a camera or the microphone turning on, and, with the file access watcher, security events and a program reading secrets from several places at once.</p>
+        <p>New startup items, also ones whose file was edited, and other new items that are orange or red send a notification too: one for everything new that a check run finds. Other changes, such as a setting that was turned off or a new yellow item of another kind, send none. Everything still shows up in the menu bar icon's list, adds to the number next to the icon, and can change its color.</p>
+        <p>A notification usually comes with the next check, and checks run every 30 minutes. A new USB device, what the file access watcher sees, and a camera or the microphone turning on come sooner. It also tells you if its checks have stopped running, and it suggests the next group to turn on, at most once a day.</p>
+        <p>macOS does not say which app uses a camera, so the camera alert names the apps using the microphone at that moment. The app keeps a log of these alerts on your Mac, and drops lines older than 90 days. It has only been tried with the camera and microphone off, not with one in use.</p>
+      </article>
+
+      <article class="card">
+        <h3>See what your AI tools start and touch</h3>
+        <p>It lists the MCP servers that AI tools such as Claude Code, Cursor, Claude Desktop, Windsurf and VS Code are set up to start, and it flags the ones that download and run the newest version of a package every time they start.</p>
+        <p>With the file access watcher installed, it can also name Claude Code (an AI agent), or Cursor and VS Code (editors), behind a read of a secret file or a security event. The watcher is optional, and this naming has not been tried on a real Mac yet.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="example">
+  <div class="wrap">
+    <h2>What the findings look like</h2>
+    <p>The app lists each finding on one line, with its risk. Select a title to see its details.</p>
+    <ul class="legend" aria-label="What the colors mean">
+      <li class="badge red">High risk</li>
+      <li class="badge orange">Medium risk</li>
+      <li class="badge yellow">Low risk</li>
+      <li class="badge green">Approved, or very low risk</li>
+    </ul>
+    <figure class="example" aria-labelledby="example-caption">
+      <ul class="findings">
+        <li>
+          <details class="finding" open>
+            <summary><span class="badge red">High risk</span> <span class="title">Cursor MCP server: notes-sync</span></summary>
+            <div class="body">
+              <p>Configured in /Users/example/.cursor/mcp.json</p>
+              <p>Runs: npx -y notes-sync-mcp</p>
+              <p>Cursor starts this program on your Mac and shares your AI sessions' data and tool permissions with it.</p>
+              <p>Downloads <code>notes-sync-mcp</code> and runs whatever version is newest each time it starts. A hijacked release runs on your Mac the next time the tool starts. Pin a version (e.g. <code>notes-sync-mcp@1.2.3</code>).</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="finding">
+            <summary><span class="badge orange">Medium risk</span> <span class="title">Download quarantine is off</span></summary>
+            <div class="body">
+              <p>LSQuarantine is false in com.apple.LaunchServices: downloaded files aren't quarantined, so Gatekeeper doesn't check them when they are first opened.</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="finding">
+            <summary><span class="badge yellow">Low risk</span> <span class="title">Application firewall is off</span></summary>
+            <div class="body">
+              <p>Firewall is disabled. (State = 0)</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <div class="finding">
+            <div class="summary"><span class="badge green">Approved</span> <span class="title">com.example.notes-sync (your login agents)</span></div>
+          </div>
+        </li>
+      </ul>
+      <figcaption id="example-caption">Example with made-up data</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <p>There is no download yet. These are the steps for when there is one.</p>
+    <ol class="steps">
+      <li>Download MyFortress from this page, and only from this page.</li>
+      <li>Open the download, and move MyFortress to your Applications folder.</li>
+      <li>Open MyFortress from Applications. macOS stops it and does not open it.</li>
+      <li>Open System Settings, then Privacy &amp; Security. Scroll down to Security, find MyFortress and click <strong>Open Anyway</strong>. Apple says this button is available for about an hour after you tried to open the app. If it is gone, try to open MyFortress again.</li>
+      <li>Enter your login password. MyFortress opens.</li>
+      <li>It opens on Getting Started, and its castle icon appears in the menu bar. On this first launch it also adds itself to your Login Items, so it starts when you log in. To turn that off, choose MyFortress, then Settings, in the menu at the top of the screen (it is there while the MyFortress window is open), and turn off "Start at login".</li>
+      <li>macOS asks if MyFortress may send notifications. Some checks also ask for Full Disk Access. See <a href="#permissions">What each permission is for</a>.</li>
+      <li>Turn on one group at a time, starting with the easiest. Look at what it finds, approve what you recognize, then turn on the next group.</li>
+    </ol>
+    <h3>Why macOS stops it</h3>
+    <p>MyFortress is signed with our own certificate. Apple has not checked it (Apple calls that notarization) yet, so macOS treats it as an app from a developer it does not know. Open Anyway tells macOS that you trust this one app. Do it only for a download from this page.</p>
+    <p>Apple explains the steps in <a href="https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac">Open a Mac app from an unknown developer</a>.</p>
+  </div>
+</section>
+
+<section id="trust">
+  <div class="wrap">
+    <h2>What you are trusting</h2>
+    <p>MyFortress is a security tool, so you should know what it reads, what it asks for and what it sends.</p>
+
+    <h3>What it reads</h3>
+    <p>The app runs as you, not as root. It reads your Mac's settings, lists of what is installed and running, the files that start programs, browser extensions, root certificates, user accounts and the permissions you have given apps. It reads the system log of the last 24 hours for password prompts and XProtect reports. It looks through temporary folders and your home folder for programs and archives that should not be there, and through the usual project folders (such as <code>~/work</code> and <code>~/src</code>) for git hooks.</p>
+    <p>It looks at the files where tools keep logins: for AWS, Google Cloud, Azure, GitHub, npm, PyPI, Docker, Cargo, Terraform, RubyGems, Vault and Hugging Face, plus <code>.netrc</code>, git credentials, the Kubernetes config and the private keys in <code>~/.ssh</code>. It checks whether a file holds a password or token, whether other accounts on your Mac can read it, whether a cloud login has expired, and whether an SSH key has a passphrase. It does not store the secrets.</p>
+    <p>It also looks for secrets left in files such as shell history and startup files. It reports which file and line, and it hides the secret itself and does not store it.</p>
+    <p>It sees whether a camera or the microphone is in use, and which apps use the microphone. It does not record sound or pictures: it only asks macOS whether they are on. It keeps a log of this on your Mac, in the folder below: when each one turned on or off, and the apps using the microphone. Lines older than 90 days are removed when the app starts.</p>
+    <p>Its own notes are kept only on your Mac, in <code>~/Library/Application Support/MyFortress</code>: your approvals, its settings, the last results, a list of what changed in the last 365 days, and that camera and microphone log.</p>
+    <p>MyFortress changes your Mac itself, for example by removing a root certificate or upgrading a package, after you confirm in a dialog that says what will change. Two things work differently. It adds itself to your Login Items on its first launch, and you can turn that off in Settings, "Start at login". And the setting "Upgrade Homebrew packages automatically" upgrades packages on its own; it is off until you turn it on.</p>
+
+    <h3 id="permissions">What each permission is for</h3>
+    <dl>
+      <dt>Full Disk Access, for the app</dt>
+      <dd>macOS keeps some folders and databases from apps, such as other apps' data folders, the permissions database and the background task database. Without this permission, the checks that need them show a yellow "can't read" item and do not check those things. Allow MyFortress in System Settings, Privacy &amp; Security, Full Disk Access. If macOS offers to choose folders, give full access instead. Then relaunch MyFortress.</dd>
+      <dt>Notifications</dt>
+      <dd>macOS asks when the app starts. They are for the notifications described above. If you say no, you get no alerts, and the findings are still in the app.</dd>
+      <dt>The file access watcher (optional)</dt>
+      <dd>It shows which programs read secret files, such as SSH keys, cloud credentials, browser cookies and password files and your keychain folder, and it sees security events such as a program started from an odd place, a new admin account, or another program changing MyFortress's own approvals and settings. It records which program did it, not what is in the file. It runs as root, and it needs your admin password to install. It needs its own Full Disk Access, which you allow by hand for "MyFortress Watcher". If macOS offers to choose folders, give full access instead. It only observes: nothing is paused or blocked. Without it, the app still works, but it does not see these reads, and it sees fewer security events, later. The watcher's findings file can be read by every account on the Mac.</dd>
+    </dl>
+
+    <h3>What it sends over the network</h3>
+    <p>Some checks ask an outside service a question, and the question says what is installed on your Mac. There are five of these lookups. Each has a switch, on by default. The switches are in the app's Settings, under "What MyFortress looks up online", and in the dialog that turns on a group, which shows what that group would send. While a group is off, its checks send nothing about your Mac. Every request also shows the service your IP address, as any web request does.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Switch in the app</th><th scope="col">What is sent</th><th scope="col">To</th><th scope="col">What you get back</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Switch in the app">Malicious packages</td>
+            <td data-label="What is sent">Names and versions of developer packages installed for all projects (npm, Python, Cargo, .NET, Ruby), of the packages inside global npm packages, and of the modules built into Go programs</td>
+            <td data-label="To">OSV (<code class="host">api.osv.dev</code>)</td>
+            <td data-label="What you get back">Whether any of them is listed as a malicious package</td>
+          </tr>
+          <tr>
+            <td data-label="Switch in the app">Newer versions of developer packages</td>
+            <td data-label="What is sent">Names of installed developer packages and editor extensions, and the module paths of Go programs (a private company's name can be one)</td>
+            <td data-label="To">npm, PyPI, crates.io, NuGet, the VS Code Marketplace and the Go module proxy (<code class="host">proxy.golang.org</code>)</td>
+            <td data-label="What you get back">Their newest versions</td>
+          </tr>
+          <tr>
+            <td data-label="Switch in the app">Known vulnerabilities in apps</td>
+            <td data-label="What is sent">Product names (like "zoom workplace") of installed apps and Homebrew packages that MyFortress has a name for. No versions</td>
+            <td data-label="To">The US National Vulnerability Database (<code class="host">services.nvd.nist.gov</code>)</td>
+            <td data-label="What you get back">Known vulnerabilities for those products</td>
+          </tr>
+          <tr>
+            <td data-label="Switch in the app">Newer versions of App Store apps</td>
+            <td data-label="What is sent">Bundle IDs (like com.example.App) of apps installed from the Mac App Store, in one request</td>
+            <td data-label="To">Apple (<code class="host">itunes.apple.com</code>)</td>
+            <td data-label="What you get back">The newest version of each</td>
+          </tr>
+          <tr>
+            <td data-label="Switch in the app">Release date of your Chrome version</td>
+            <td data-label="What is sent">The version number of Google Chrome, when it is installed</td>
+            <td data-label="To">Google (<code class="host">versionhistory.googleapis.com</code>)</td>
+            <td data-label="What you get back">The date that version came out, to tell whether bugs attackers use were found after it</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>MyFortress also downloads some lists from a fixed address, the same for everyone. Nothing about your Mac is in those requests, apart from your IP address, so they have no switch:</p>
+    <ul class="plain">
+      <li>the list of trusted root certificates (CCADB)</li>
+      <li>CISA's list of exploited vulnerabilities</li>
+      <li>Apple's current macOS versions and its update catalog</li>
+      <li>the Chrome, Edge and Firefox release lists, and the Firefox and Edge release dates</li>
+      <li>Homebrew's formula and cask lists and its latest release</li>
+    </ul>
+    <p>A fix you ask for runs your package manager (<code>brew</code>, <code>npm</code>, <code>pip</code> and so on) on your Mac, which talks to its own registry as when you run it yourself. MyFortress sends nothing for it. Links such as "Search the web" open in your browser only when you click them.</p>
+
+    <h3>What it can't see</h3>
+    <ul class="plain">
+      <li><strong>It takes snapshots.</strong> Checks run when the app starts, every 30 minutes and when you choose Check now. Something that comes and goes between two runs can be missed. The file access watcher and a few other checks react sooner.</li>
+      <li><strong>It detects and does not block.</strong> The watcher sees a file read after it happened.</li>
+      <li><strong>It runs as you, not as root.</strong> Files and processes only root can read, such as sudo rules, are not fully seen. The network checks cover TCP only.</li>
+      <li><strong>Which apps may use the camera and microphone.</strong> On macOS 27.2, MyFortress could not find where these permissions are kept, so it does not check them. This is not about the alert when one turns on, which is described above.</li>
+      <li><strong>Its own files are not locked.</strong> Malware running as you could edit them, for example to approve its own findings or to switch off lookups. When the file access watcher is running, MyFortress shows a write to its approvals, settings and history by any other program. It also shows a program that approves something through MyFortress's own command line: orange when it looks typed in a terminal app, red otherwise. A program that controls a real terminal app can look typed. Without the watcher there is no alert. MyFortress shows a change without undoing it.</li>
+      <li><strong>It has been tried on one Mac.</strong> That Mac runs macOS 27. Some checks have only been tried on made-up test data, not on a real Mac with the problem they look for.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="whats-new">
+  <div class="wrap">
+    <h2>What's new</h2>
+    <p>There is no release yet. The first release will be listed here, with what is new, improved and fixed.</p>
+    <!--
+      VIC-50 (the release process) puts one entry here for each release, newest first, as:
+        <h3>Version, date</h3>
+        <p>One or two sentences on the release.</p>
+        then lists headed New, Improved and Fixed.
+    -->
+  </div>
+</section>
+
+<section id="uninstall">
+  <div class="wrap">
+    <h2>Uninstall</h2>
+    <p>Nothing in the app removes MyFortress yet. Do these steps in this order, because the first one uses a command inside the app.</p>
+    <ol class="steps">
+      <li>If you installed the file access watcher, or are not sure, open Terminal and run this command. It asks for your admin password, then stops and removes the watcher.
+        <pre><code>/Applications/MyFortress.app/Contents/MacOS/myfortress watch uninstall</code></pre></li>
+      <li>Click its menu bar icon and choose Open MyFortress… (or Getting Started…, if you haven't turned on a group yet) to open the MyFortress window. Then, in the menu at the top of the screen, choose MyFortress, then Settings (<kbd>⌘,</kbd>). That menu is there only while the window is open. Turn off "Start at login".</li>
+      <li>Quit MyFortress from its menu bar icon.</li>
+      <li>Move MyFortress from Applications to the Trash.</li>
+      <li>Optional: delete what it left behind. In the Finder, choose Go, then Go to Folder (<kbd>⇧⌘G</kbd>), paste each path and move the item to the Trash:
+        <ul class="plain">
+          <li><code>~/Library/Application Support/MyFortress</code>: your approvals, its settings and results, and backups of certificate files it changed for you. Keep this folder if you may want those backups.</li>
+          <li><code>/Library/Application Support/MyFortress</code>: what the watcher found. It exists only if you installed the watcher, and the Finder asks for your admin password.</li>
+          <li><code>~/Library/Preferences/local.myfortress.plist</code>: the app's own preferences.</li>
+        </ul>
+      </li>
+      <li>Optional: in System Settings, Privacy &amp; Security, Full Disk Access, remove the entries for MyFortress and MyFortress Watcher.</li>
+    </ol>
+    <p>Changes you asked MyFortress to make stay. Removing the app does not put a removed root certificate back or downgrade a package it upgraded. (A package upgrade or a macOS update can bring a removed certificate back by itself.)</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>MyFortress is a prototype.</p>
+  </div>
+</footer>
+</body>
+</html>

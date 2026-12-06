@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="MyFortress">
+  <!-- The castle of menubar/Sources/MyFortressBar/FortressIcon.swift (shapes in a unit square, y pointing down) on the
+       app icon's tile and colors. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#335c9e"/>
+      <stop offset="1" stop-color="#121f3d"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="92" height="92" rx="21" fill="url(#sky)"/>
+  <g transform="translate(15.5 15.5) scale(0.69)">
+    <g fill="#ede6d1">
+      <rect x="6" y="22" width="26" height="70"/>
+      <rect x="68" y="22" width="26" height="70"/>
+      <rect x="32" y="42" width="36" height="50"/>
+      <rect x="6" y="12" width="5.2" height="10"/>
+      <rect x="16.4" y="12" width="5.2" height="10"/>
+      <rect x="26.8" y="12" width="5.2" height="10"/>
+      <rect x="68" y="12" width="5.2" height="10"/>
+      <rect x="78.4" y="12" width="5.2" height="10"/>
+      <rect x="88.8" y="12" width="5.2" height="10"/>
+      <rect x="37.14" y="34" width="5.14" height="8"/>
+      <rect x="47.43" y="34" width="5.14" height="8"/>
+      <rect x="57.71" y="34" width="5.14" height="8"/>
+    </g>
+    <g fill="#121f3d">
+      <path d="M39 92V70A11 11 0 0 1 61 70V92Z"/>
+      <rect x="16.5" y="36" width="5" height="16"/>
+      <rect x="78.5" y="36" width="5" height="16"/>
+    </g>
+  </g>
+</svg>
