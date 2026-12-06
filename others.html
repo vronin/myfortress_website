@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Other tools - MyFortress</title>
+<meta name="description" content="Other tools for keeping a Mac safe, what each does better than MyFortress, and who it is for.">
+<link rel="icon" href="icon.svg?v=a07c2ffdf2e7" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=90ca5a8d7988">
+<!--
+  Every claim about another tool comes from that tool's own pages, linked under it, with the date they were read.
+  When a claim is changed or added, read the page again and change the date (not tested). What this page says about
+  MyFortress itself must stay true to install.html and privacy.html.
+-->
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="32" height="32"><span>MyFortress</span></a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="checks.html">Checks</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="others.html" aria-current="page">Other tools</a></li>
+        <li><a href="whats-new.html">What's new</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="page-title">
+  <div class="wrap narrow">
+    <span class="eyebrow">Other tools</span>
+    <h1>Use another tool. Just don't use nothing.</h1>
+    <p class="lede">We won't try to show that MyFortress is the best. We'd rather your Mac were looked after, by MyFortress or by something else. If one of the tools below fits you better, use it. The tool we compete with most is no tool at all.</p>
+    <p class="lede">MyFortress is for one person who wants to see what is set up on their own Mac and what changed. It never blocks anything. It doesn't scan files for known malware, and it isn't a firewall. Several of the tools below do those things. MyFortress only reads, so it shouldn't get in their way, but we haven't tried it next to any of them.</p>
+  </div>
+</div>
+
+<section class="page-body">
+  <div class="wrap narrow">
+
+    <h2 id="start">Four places to start</h2>
+    <div class="tools">
+
+      <article class="card tool" id="macos">
+        <h3>What's already on your Mac</h3>
+        <p class="for"><strong>For:</strong> everyone. Keep these on; they cost nothing.</p>
+        <h4>Better than MyFortress at</h4>
+        <ul>
+          <li>XProtect, Apple's built-in malware scanner, finds known malware and moves it to the Trash. Its signatures update daily.</li>
+          <li>Gatekeeper and notarization stop apps Apple hasn't checked or has revoked, unless you choose Open Anyway.</li>
+          <li>The firewall can block incoming connections, app by app.</li>
+        </ul>
+        <h4>What it doesn't do</h4>
+        <ul>
+          <li>It keeps no list of what changed on your Mac, or when.</li>
+          <li>It doesn't show outgoing connections.</li>
+          <li>Login Items &amp; Extensions lists what opens at login, without file paths or a history.</li>
+        </ul>
+        <p><strong>Cost:</strong> free, part of macOS.</p>
+        <p>MyFortress checks that FileVault, System Integrity Protection, Gatekeeper and the firewall are on.</p>
+        <p class="source">Sources (read 6 December 2026): <a href="https://support.apple.com/guide/security/protecting-against-malware-sec469d47bd8/web">Apple Platform Security: protecting against malware</a>, <a href="https://support.apple.com/en-us/102445">Safely open apps on your Mac</a>, <a href="https://support.apple.com/guide/mac-help/block-connections-to-your-mac-with-a-firewall-mh34041/mac">Firewall</a>, <a href="https://support.apple.com/guide/mac-help/change-login-items-extensions-settings-mtusr003/mac">Login Items &amp; Extensions</a></p>
+      </article>
+
+      <article class="card tool" id="falcon-go">
+        <h3>CrowdStrike Falcon Go</h3>
+        <p class="for"><strong>For:</strong> small businesses that want malware stopped, not only shown.</p>
+        <h4>Better than MyFortress at</h4>
+        <ul>
+          <li>It is antivirus that blocks, not only shows.</li>
+          <li>It controls USB devices and covers phones too.</li>
+        </ul>
+        <h4>What it doesn't do</h4>
+        <ul>
+          <li>It is sold for a business to run on its devices. Its pages don't say whether one person can buy it for one Mac.</li>
+          <li>We found nothing on its pages about what it shows the person using the Mac.</li>
+        </ul>
+        <p><strong>Cost:</strong> $59.99 per device per year, up to 100 devices. 15-day free trial.</p>
+        <p class="source">Sources (read 6 December 2026): <a href="https://www.crowdstrike.com/en-us/pricing/">Pricing</a>, <a href="https://www.crowdstrike.com/en-us/products/bundles/falcon-go/">Falcon Go</a></p>
+      </article>
+
+      <article class="card tool" id="objective-see">
+        <h3>Objective-See: LuLu, BlockBlock and KnockKnock</h3>
+        <p class="for"><strong>For:</strong> people who want to block, not only see. All three are free; LuLu is open source (GPL-3).</p>
+        <h4>Better than MyFortress at</h4>
+        <ul>
+          <li>LuLu blocks unknown outgoing connections.</li>
+          <li>BlockBlock alerts the moment something installs itself to start at login, and can block it. It can also block apps that aren't notarized and suspicious commands pasted into Terminal.</li>
+          <li>KnockKnock lists what starts at login and checks each item with VirusTotal.</li>
+        </ul>
+        <h4>What it doesn't do</h4>
+        <ul>
+          <li>Their pages describe outgoing connections (LuLu) and what starts at login (BlockBlock, KnockKnock), not privacy permissions, certificates, SSH keys or AI agent settings.</li>
+          <li>KnockKnock scans only when you ask, and says plainly that an item it lists isn't necessarily malware.</li>
+        </ul>
+        <p><strong>Cost:</strong> free.</p>
+        <p class="source">Sources (read 6 December 2026): <a href="https://objective-see.org/tools.html">Tools</a>, <a href="https://objective-see.org/products/lulu.html">LuLu</a>, <a href="https://objective-see.org/products/blockblock.html">BlockBlock</a>, <a href="https://objective-see.org/products/knockknock.html">KnockKnock</a></p>
+      </article>
+
+      <article class="card tool" id="little-snitch">
+        <h3>Little Snitch</h3>
+        <p class="for"><strong>For:</strong> people who want to see and decide every connection their Mac makes.</p>
+        <h4>Better than MyFortress at</h4>
+        <ul>
+          <li>It alerts you when an app tries to connect out, and you allow or deny it.</li>
+          <li>It shows connections on a map, with how much data went where.</li>
+          <li>It has blocklists that update daily.</li>
+        </ul>
+        <h4>What it doesn't do</h4>
+        <ul>
+          <li>It covers the network only: not what starts at login, privacy permissions, certificates or secret files.</li>
+        </ul>
+        <p><strong>Cost:</strong> the shop lists a single license (one person, any number of Macs) as a $59 gift card. 30-day free trial.</p>
+        <p class="source">Sources (read 6 December 2026): <a href="https://www.obdev.at/products/littlesnitch/index.html">Little Snitch</a>, <a href="https://obdev.at/shop">Shop</a></p>
+      </article>
+
+    </div>
+
+    <h2 id="nearby">Nearby</h2>
+    <p><strong>Pareto Security</strong> is a free menu bar app that checks 30 or more settings, such as disk encryption, updates, the firewall and screen lock, and shows pass or fail. Teams of up to 5 devices are free. If you want a short checklist rather than a list of everything on your Mac, start there.</p>
+    <p class="source">Sources (read 6 December 2026): <a href="https://paretosecurity.com/">Pareto Security</a>, <a href="https://paretosecurity.com/pricing/">Pricing</a>, <a href="https://github.com/ParetoSecurity/pareto-mac">pareto-mac on GitHub</a></p>
+
+    <h2 id="not">What MyFortress is not</h2>
+    <ul class="plain">
+      <li>Not antivirus. It doesn't scan files for known malware.</li>
+      <li>Not a firewall. It lists listening ports and long connections, but doesn't block them.</li>
+      <li>Not for managing many Macs. There is no dashboard and no account.</li>
+      <li>Not finished. It is a prototype that has been tried on one Mac, and it is not notarized by Apple yet (see <a href="install.html">Install and FAQ</a>).</li>
+    </ul>
+
+    <p>Facts about other tools come from their own pages, read on 6 December 2026. Prices and features change; follow the links for today's.</p>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>MyFortress for macOS</p>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="checks.html">Checks</a></li>
+      <li><a href="privacy.html">Privacy and permissions</a></li>
+      <li><a href="install.html">Install and FAQ</a></li>
+      <li><a href="whats-new.html">What's new</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

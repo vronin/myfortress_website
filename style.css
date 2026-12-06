@@ -718,10 +718,6 @@ svg.app-more {
   margin-bottom: 0;
 }
 
-.card .source {
-  font-size: 0.9rem;
-}
-
 .card .shows {
   border-top: 1px solid var(--line);
   padding-top: 0.9rem;
@@ -733,6 +729,31 @@ svg.app-more {
   font-size: 0.85rem;
   color: var(--muted);
   margin-bottom: 0.2rem;
+}
+
+/* Other tools: one card per tool, stacked */
+
+.tools {
+  display: grid;
+  gap: 1rem;
+}
+
+.tool h4 {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 1.1rem 0 0.3rem;
+}
+
+.tool ul {
+  padding-left: 1.2rem;
+}
+
+.tool li {
+  margin-bottom: 0.35rem;
+}
+
+.source {
+  font-size: 0.9rem;
 }
 
 .group-cards {
