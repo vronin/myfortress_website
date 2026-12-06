@@ -1,35 +1,57 @@
-/* MyFortress site. Plain CSS, system fonts, nothing loaded from another site. Colors are variables; the dark set is
-   chosen by the visitor's system setting. The status colors are the app's (macOS system red, orange, yellow, green). */
+/* MyFortress site. Plain CSS, system fonts, nothing loaded from another site. Colors are custom properties named by
+   their role; the dark set is chosen by the visitor's system setting. The status colors are the app's (SwiftUI's
+   .red, .orange, .yellow and .green, which are macOS's system colors, in their light and dark variants). */
 
 :root {
   color-scheme: light dark;
-  --bg: #ffffff;
-  --bg-soft: #f4f5f8;
+  --page: #ffffff;
+  --surface: #f5f6f8;
+  --surface-strong: #eceef2;
   --text: #1b1c1f;
-  --muted: #505359;
-  --line: #d5d8de;
+  --muted: #53565d;
+  --line: #dcdfe5;
   --accent: #0a58c9;
-  --accent-text: #ffffff;
+  --accent-soft: #e6effc;
+  --on-accent: #ffffff;
   --focus: #0a58c9;
+  --band: #0f1b33;
+  --on-band: #f2f5fa;
+  --on-band-muted: #b9c3d6;
+  /* The example window: macOS's window background, a card's light fill and its separator. */
+  --app-window: #f6f6f6;
+  --app-card: #ffffff;
+  --app-line: #e2e2e4;
+  --app-secondary: #6e6e73;
+  --app-tile: #8e8e93;
   --red: #ff3b30;
   --orange: #ff9500;
   --yellow: #ffcc00;
   --green: #34c759;
-  --radius: 14px;
+  --radius: 16px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f1013;
-    --bg-soft: #1a1c21;
+    --page: #0f1114;
+    --surface: #181b20;
+    --surface-strong: #22262d;
     --text: #eceef2;
-    --muted: #aeb2ba;
-    --line: #363942;
+    --muted: #b0b5be;
+    --line: #2f343c;
     --accent: #7ab4ff;
-    --accent-text: #0b1220;
+    --accent-soft: #16263d;
+    --on-accent: #0b1220;
     --focus: #9cc7ff;
+    --band: #16263d;
+    --on-band: #f2f5fa;
+    --on-band-muted: #c3cde0;
+    --app-window: #2a2a2c;
+    --app-card: #333336;
+    --app-line: #46464a;
+    --app-secondary: #a1a1a6;
+    --app-tile: #8e8e93;
     --red: #ff453a;
     --orange: #ff9f0a;
     --yellow: #ffd60a;
@@ -56,7 +78,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--page);
   color: var(--text);
   font-family: var(--font);
   font-size: 1.0625rem;
@@ -79,12 +101,23 @@ a:hover {
   border-radius: 4px;
 }
 
+svg.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .skip {
   position: absolute;
   left: 1rem;
   top: -4rem;
   padding: 0.5rem 1rem;
-  background: var(--bg);
+  background: var(--page);
   color: var(--text);
   border: 2px solid var(--focus);
   border-radius: 8px;
@@ -97,15 +130,20 @@ a:hover {
 
 .wrap {
   width: 100%;
-  max-width: 62rem;
+  max-width: 68rem;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
 
-/* Header */
+.narrow {
+  max-width: 46rem;
+}
+
+/* Header and nav */
 
 .site-header {
   border-bottom: 1px solid var(--line);
+  background: var(--page);
 }
 
 .site-header .wrap {
@@ -113,9 +151,9 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
+  gap: 0.25rem 1.5rem;
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
 }
 
 .brand {
@@ -123,7 +161,7 @@ a:hover {
   align-items: center;
   gap: 0.6rem;
   color: var(--text);
-  font-weight: 650;
+  font-weight: 700;
   font-size: 1.15rem;
   text-decoration: none;
 }
@@ -136,7 +174,7 @@ a:hover {
 .site-header nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.1rem;
+  gap: 0.15rem 0.35rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -144,26 +182,33 @@ a:hover {
 }
 
 .site-header nav a {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
   color: var(--muted);
   text-decoration: none;
-  padding: 0.25rem 0;
-  display: inline-block;
 }
 
 .site-header nav a:hover {
   color: var(--text);
-  text-decoration: underline;
+  background: var(--surface);
 }
 
-/* Sections */
+.site-header nav a[aria-current="page"] {
+  color: var(--text);
+  background: var(--surface-strong);
+  font-weight: 600;
+}
+
+/* Sections and type */
 
 section {
-  padding: 3.5rem 0;
+  padding: 4.5rem 0;
   scroll-margin-top: 1rem;
 }
 
-section + section {
-  border-top: 1px solid var(--line);
+section.tinted {
+  background: var(--surface);
 }
 
 h1,
@@ -175,17 +220,39 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(2.1rem, 6vw, 3.4rem);
-  letter-spacing: -0.025em;
+  font-size: clamp(2.2rem, 5.5vw, 3.5rem);
+  letter-spacing: -0.03em;
 }
 
 h2 {
-  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  font-size: clamp(1.65rem, 3.6vw, 2.2rem);
+  letter-spacing: -0.02em;
 }
 
 h3 {
   font-size: 1.2rem;
   margin-top: 2rem;
+}
+
+.page-title {
+  padding: 3.5rem 0 1rem;
+}
+
+.page-title h1 {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+}
+
+.page-body {
+  padding-top: 1rem;
+}
+
+.page-body h2 {
+  margin-top: 3rem;
+  font-size: clamp(1.45rem, 3vw, 1.8rem);
+}
+
+.page-body h2:first-child {
+  margin-top: 0;
 }
 
 p,
@@ -201,10 +268,26 @@ dl {
   max-width: 40rem;
 }
 
+.section-intro {
+  color: var(--muted);
+  max-width: 42rem;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
 code {
   font-family: var(--mono);
   font-size: 0.9em;
-  background: var(--bg-soft);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 0.05em 0.35em;
@@ -214,7 +297,7 @@ code {
 pre {
   margin: 0 0 1rem;
   padding: 0.9rem 1rem;
-  background: var(--bg-soft);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
   font-family: var(--mono);
@@ -237,21 +320,17 @@ kbd {
   border-bottom-width: 2px;
   border-radius: 5px;
   padding: 0.05em 0.35em;
-  background: var(--bg-soft);
+  background: var(--surface);
 }
 
-/* Hero */
+/* Buttons */
 
-.hero {
-  padding-top: 4rem;
-}
-
-.hero-actions {
+.actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem 1.5rem;
-  margin: 2rem 0 1rem;
+  gap: 0.75rem 1.5rem;
+  margin: 2rem 0 0;
 }
 
 .button {
@@ -263,193 +342,525 @@ kbd {
   line-height: 1.2;
   text-decoration: none;
   background: var(--accent);
-  color: var(--accent-text);
+  color: var(--on-accent);
 }
 
-/* Not a link until there is a release: it looks like a button but is flat, and says so in words. */
-.button-soon {
-  background: var(--bg-soft);
-  color: var(--text);
-  border: 2px dashed var(--muted);
-  cursor: default;
+.button:hover {
+  filter: brightness(1.08);
 }
 
-.requirements {
+.link-more {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link-more:hover {
+  text-decoration: underline;
+}
+
+.link-more::after {
+  content: " →";
+}
+
+/* Hero */
+
+.hero {
+  padding: 4rem 0 4.5rem;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+/* A grid item is as wide as its longest word by default; the example's fingerprint must wrap instead. */
+.hero-grid > * {
+  min-width: 0;
+}
+
+@media (min-width: 62rem) {
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* At desktop width the headline takes at most three lines next to the example. */
+  .hero h1 {
+    font-size: 3rem;
+  }
+}
+
+/* The example: one check's page as the app's window draws it (MainWindow.swift CheckDetail, FindingCard.swift). It
+   is built here, it is not a screenshot. */
+
+.example {
   margin: 0;
-  color: var(--muted);
-  font-size: 0.98rem;
-  max-width: 24rem;
 }
 
-.honest {
-  max-width: 40rem;
+.example figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
   color: var(--muted);
 }
 
-/* Feature cards */
+.example figcaption strong {
+  color: var(--text);
+}
+
+.app-window {
+  background: var(--app-window);
+  border: 1px solid var(--app-line);
+  border-radius: 12px;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.14), 0 2px 6px rgb(0 0 0 / 0.08);
+  overflow: hidden;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.app-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--app-line);
+}
+
+.app-titlebar span {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--app-line);
+}
+
+.app-pane {
+  padding: 1.1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+}
+
+.app-check-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+
+.app-tile {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.6rem;
+  background: var(--app-tile);
+  color: #ffffff;
+  flex: none;
+}
+
+.app-tile svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.app-check-name {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.app-secondary {
+  color: var(--app-secondary);
+}
+
+.app-section {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.app-section.ok {
+  margin-top: 0.6rem;
+}
+
+.app-section .count {
+  color: var(--app-secondary);
+  font-weight: 400;
+}
+
+.app-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--app-card);
+  border: 1px solid var(--app-line);
+  border-radius: 10px;
+}
+
+.app-checkbox {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.2rem;
+  border: 1px solid var(--app-secondary);
+  border-radius: 4px;
+  flex: none;
+}
+
+/* An item that can't be selected keeps the checkbox's room empty, so the rows line up. */
+.app-checkbox-space {
+  width: 1rem;
+  flex: none;
+}
+
+.app-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.app-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.4rem;
+  min-height: 1.4rem;
+}
+
+svg.app-chevron {
+  width: 0.65rem;
+  height: 0.65rem;
+  color: var(--app-secondary);
+  stroke-width: 3;
+}
+
+svg.app-chevron.open {
+  transform: rotate(90deg);
+}
+
+.app-title {
+  font-weight: 650;
+}
+
+/* SF Symbols as the app draws them: the shape filled in the status color, the mark in white (black on yellow). */
+.status {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+}
+
+.status .shape {
+  stroke: none;
+}
+
+.status .mark {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.status.red .shape {
+  fill: var(--red);
+}
+
+.status.orange .shape {
+  fill: var(--orange);
+}
+
+.status.yellow .shape {
+  fill: var(--yellow);
+}
+
+.status.yellow .mark {
+  stroke: #000000;
+}
+
+.status.green .shape {
+  fill: var(--green);
+}
+
+/* TagLabel: secondary text on a 15% capsule of the same color. */
+.app-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--app-secondary) 15%, transparent);
+  color: var(--app-secondary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.app-tag svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+/* checkmark.seal.fill: the tag's color filled, the check cut out in the card's color. */
+.app-tag .seal {
+  fill: currentColor;
+}
+
+.app-tag .seal-mark {
+  fill: none;
+  stroke: var(--app-card);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+svg.app-more {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.1rem;
+  color: var(--app-secondary);
+  flex: none;
+}
+
+.app-details {
+  margin: 0.35rem 0 0.2rem 2.35rem;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.app-details p {
+  margin: 0 0 0.15rem;
+}
+
+/* The status legend */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Steps */
+
+.steps-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.steps-grid > li {
+  counter-increment: step;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.steps-grid > li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.steps-grid h3 {
+  margin-top: 0;
+}
+
+.steps-grid p:last-child {
+  margin-bottom: 0;
+}
+
+/* Cards */
 
 .cards {
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  margin-top: 1.5rem;
 }
 
 .card {
-  background: var(--bg-soft);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1.25rem 1.25rem 0.5rem;
+  padding: 1.4rem;
+}
+
+.tinted .card {
+  background: var(--page);
 }
 
 .card h3 {
   margin-top: 0;
 }
 
-.card p:last-child,
-.card ul:last-child {
-  margin-bottom: 1rem;
+.card > :last-child {
+  margin-bottom: 0;
 }
 
-/* The example of findings. It is built here, it is not a screenshot. */
+.card .source {
+  font-size: 0.9rem;
+}
 
-.example {
-  margin: 1.5rem 0 0;
-  background: var(--bg-soft);
+.card .shows {
+  border-top: 1px solid var(--line);
+  padding-top: 0.9rem;
+  margin-top: 0.9rem;
+}
+
+.card .shows strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+
+.group-cards {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+
+.group-cards li,
+.group-cards a.all {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1rem;
+  padding: 1.1rem 1.2rem;
 }
 
-.example figcaption {
-  font-weight: 650;
-  margin-top: 1rem;
-}
-
-.findings {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.group-cards .icon-wrap {
   display: grid;
-  gap: 0.6rem;
-}
-
-.finding {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-
-.finding summary,
-.finding .summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 0.75rem;
-  padding: 0.7rem 0.9rem;
-  font-weight: 600;
-}
-
-.finding summary {
-  cursor: pointer;
-}
-
-/* `display: flex` removes the browser's triangle, so this marker shows that a row can be opened: it points right when
-   closed and down when open. */
-.finding summary::before {
-  content: "";
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
   flex: none;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-right: 2px solid var(--muted);
-  border-bottom: 2px solid var(--muted);
-  transform: rotate(-45deg);
 }
 
-.finding[open] > summary::before {
-  transform: rotate(45deg);
+.group-cards a.all {
+  align-items: center;
+  font-weight: 650;
+  text-decoration: none;
+  border-style: dashed;
 }
 
-.finding .title {
-  flex: 1 1 12rem;
-  min-width: 0;
+.group-cards li.all-wrap {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
 }
 
-.finding .body {
-  padding: 0 0.9rem 0.9rem;
+.group-cards a.all {
+  height: 100%;
+}
+
+.group-cards a.all:hover {
+  background: var(--accent-soft);
+}
+
+.group-cards strong {
+  display: block;
+  line-height: 1.3;
+  margin-bottom: 0.2rem;
+}
+
+.group-cards span.line {
+  display: block;
   color: var(--muted);
   font-size: 0.95rem;
+  line-height: 1.45;
 }
 
-.finding .body p {
-  margin: 0 0 0.5rem;
-}
+/* What it never does */
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.1rem 0.65rem 0.1rem 0.5rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--text);
-  background: var(--bg-soft);
-}
-
-/* The dot is color; the words next to it say the same thing, so color is never the only sign. The dots differ in
-   shape too. */
-.badge::before {
-  content: "";
-  width: 0.7rem;
-  height: 0.7rem;
-  flex: none;
-  background: var(--dot);
-}
-
-.badge.red {
-  --dot: var(--red);
-}
-
-.badge.red::before {
-  border-radius: 0;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-.badge.orange {
-  --dot: var(--orange);
-}
-
-.badge.orange::before {
-  border-radius: 0;
-  transform: rotate(45deg) scale(0.85);
-}
-
-.badge.yellow {
-  --dot: var(--yellow);
-}
-
-.badge.yellow::before {
-  border-radius: 2px;
-}
-
-.badge.green {
-  --dot: var(--green);
-}
-
-.badge.green::before {
-  border-radius: 50%;
-}
-
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+.promises {
+  display: grid;
+  gap: 1rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   list-style: none;
   padding: 0;
-  margin: 0 0 1rem;
+  margin: 0;
+}
+
+.promises li {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+
+.promises svg.icon {
+  color: var(--green);
+  margin-top: 0.15rem;
+}
+
+.promises strong {
+  display: block;
+}
+
+.promises span.line {
+  color: var(--muted);
+}
+
+/* Download band */
+
+.band {
+  background: var(--band);
+  color: var(--on-band);
+  text-align: center;
+}
+
+.band h2 {
+  color: var(--on-band);
+}
+
+.band p {
+  color: var(--on-band-muted);
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.band .actions {
+  justify-content: center;
+}
+
+.band .button {
+  background: var(--on-band);
+  color: var(--band);
+}
+
+.band a:not(.button) {
+  color: var(--on-band);
 }
 
 /* Lists with room */
@@ -462,6 +873,135 @@ ul.plain {
 ol.steps > li,
 ul.plain > li {
   margin-bottom: 0.7rem;
+}
+
+dl.defs dt {
+  font-weight: 650;
+  margin-top: 1.25rem;
+}
+
+dl.defs dd {
+  margin: 0.3rem 0 0;
+}
+
+.note {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin: 1.5rem 0;
+}
+
+.note > :last-child {
+  margin-bottom: 0;
+}
+
+/* Disclosure lists (checks, FAQ) */
+
+details.group {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  margin-bottom: 0.8rem;
+}
+
+details.group > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 1.2rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 650;
+  font-size: 1.08rem;
+}
+
+details.group > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.group > summary .count {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+/* `display: flex` removes the browser's triangle, so this marker shows that a group can be opened: it points right
+   when closed and down when open. */
+details.group > summary::after {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg);
+  margin-left: 0.2rem;
+}
+
+details.group[open] > summary::after {
+  transform: rotate(45deg);
+}
+
+details.group > summary .icon-wrap {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex: none;
+}
+
+details.group > summary .icon-wrap svg.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+details.group .group-body {
+  padding: 0 1.2rem 1rem;
+}
+
+details.group .group-body > p {
+  color: var(--muted);
+}
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.check-list li {
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.check-list strong {
+  display: block;
+}
+
+.check-list span.line {
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  padding: 1rem 0;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.faq details > :not(summary) {
+  margin-top: 0;
 }
 
 /* Tables: a real table on a wide screen, stacked rows on a narrow one. */
@@ -511,7 +1051,7 @@ th {
     border-radius: 10px;
     padding: 0.4rem 0.75rem;
     margin-bottom: 0.75rem;
-    background: var(--bg-soft);
+    background: var(--surface);
   }
 
   td {
@@ -528,11 +1068,37 @@ th {
   }
 }
 
+/* Footer */
+
 footer {
   border-top: 1px solid var(--line);
   padding: 2rem 0 3rem;
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+footer a {
+  color: var(--muted);
+}
+
+footer p {
+  margin: 0;
 }
 
 @media (max-width: 30rem) {
@@ -541,16 +1107,32 @@ footer {
   }
 
   section {
-    padding: 2.5rem 0;
+    padding: 3rem 0;
   }
 
   .hero {
     padding-top: 2.5rem;
   }
 
-  .button {
-    width: 100%;
-    text-align: center;
+  .page-title {
+    padding-top: 2.25rem;
+  }
+
+  .site-header nav ul {
+    gap: 0;
+    font-size: 0.9rem;
+  }
+
+  .site-header nav a {
+    padding: 0.3rem 0.45rem;
+  }
+
+  .app-pane {
+    padding: 0.8rem;
+  }
+
+  .app-details {
+    margin-left: 0;
   }
 }
 
@@ -558,5 +1140,18 @@ footer {
   .site-header nav,
   .skip {
     display: none;
+  }
+}
+
+/* Host names in the lookup table stay whole; the stacked rows on a phone have room for them. */
+td code {
+  overflow-wrap: normal;
+}
+
+/* On a wide screen the lookup table reaches past the reading column, so its four columns have room. */
+@media (min-width: 66rem) {
+  .narrow .table-wrap {
+    margin-left: -7rem;
+    margin-right: -7rem;
   }
 }

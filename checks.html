@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Checks - MyFortress</title>
+<meta name="description" content="Every check MyFortress runs on your Mac, group by group.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<!--
+  Every check, in the groups and order of checker/src/groups.rs, with the names the app shows (docs/checks/README.md).
+  Each line follows the check's own explanation (`about` in its code) and its doc in docs/checks/. A new check or a
+  check moved to another group must be changed here too (not tested).
+-->
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="" width="32" height="32"><span>MyFortress</span></a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="checks.html" aria-current="page">Checks</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="whats-new.html">What's new</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="page-title">
+  <div class="wrap narrow">
+    <h1>Every check, group by group</h1>
+    <p class="lede">MyFortress runs its checks on your Mac. They come in seven groups, which you turn on one at a time, starting with macOS protection.</p>
+  </div>
+</div>
+
+<section class="page-body">
+  <div class="wrap narrow">
+
+    <details class="group" id="macos" open>
+      <summary><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>macOS protection<span class="count">5 checks</span></summary>
+      <div class="group-body">
+        <p>The easiest group to start with: few items, clear answers.</p>
+        <ul class="check-list">
+          <li><strong>System settings</strong><span class="line">FileVault, System Integrity Protection, Gatekeeper, the firewall and the check on downloaded files, and each app the firewall lets accept incoming connections.</span></li>
+          <li><strong>macOS version and updates</strong><span class="line">This Mac's macOS version, whether automatic updates are on, and how long since it last restarted.</span></li>
+          <li><strong>Malware definitions (XProtect)</strong><span class="line">Whether Apple's built-in malware definitions and removal tool are up to date.</span></li>
+          <li><strong>Lock screen and sleep</strong><span class="line">How quickly the Mac locks when you leave it, whether it logs in without a password, and the guest account.</span></li>
+          <li><strong>System and kernel extensions</strong><span class="line">Add-ons that run deep inside macOS, such as those of VPNs, security tools and some drivers.</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="group" id="startup">
+      <summary><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg></span>Startup and running programs<span class="count">4 checks</span></summary>
+      <div class="group-body">
+        <p>Where an intruder most likely shows.</p>
+        <ul class="check-list">
+          <li><strong>Startup items (launch agents and daemons)</strong><span class="line">Programs that start by themselves when the Mac starts or you log in, who signed them, and services that were turned off.</span></li>
+          <li><strong>Other startup and injection points</strong><span class="line">Login items, scheduled jobs, shell startup files, SSH settings, plugins and other ways a program can start by itself.</span></li>
+          <li><strong>Programs running as root</strong><span class="line">Programs running with full control of the Mac that aren't part of macOS.</span></li>
+          <li><strong>Signs of active compromise</strong><span class="line">Unsigned programs in odd places, copies of browser or password data, malware macOS's own scanner found, and unusual requests for your password.</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="group" id="connections">
+      <summary><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4l-5.3 5.3M12 11.5l5.3 5.3"/></svg></span>Connections and remote access<span class="count">9 checks</span></summary>
+      <div class="group-body">
+        <p>Who can reach your Mac, and where its traffic goes.</p>
+        <ul class="check-list">
+          <li><strong>Listening ports</strong><span class="line">Programs that wait for other computers to connect to them.</span></li>
+          <li><strong>Long-lived connections</strong><span class="line">Programs that have kept a connection to another computer open for about 30 minutes or more.</span></li>
+          <li><strong>Network settings and profiles</strong><span class="line">Proxies, DNS servers, the hosts file and configuration profiles: what decides where your traffic goes.</span></li>
+          <li><strong>Remote access services</strong><span class="line">Remote Login, Screen Sharing, File Sharing, AirPlay Receiver, AirDrop, Bluetooth Sharing and other ways in.</span></li>
+          <li><strong>SSH authorized_keys</strong><span class="line">Keys that let someone log in to this Mac as you, without your password, whenever Remote Login is on.</span></li>
+          <li><strong>Root certificates</strong><span class="line">Certificates this Mac and tools such as Homebrew and Python trust to vouch for websites and apps.</span></li>
+          <li><strong>USB devices</strong><span class="line">Drives, keyboards, hubs and adapters plugged into this Mac.</span></li>
+          <li><strong>Bluetooth devices</strong><span class="line">Headphones, keyboards, mice, phones and other devices connected or paired.</span></li>
+          <li><strong>Saved Wi-Fi networks</strong><span class="line">Networks this Mac joins on its own whenever they're in range.</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="group" id="browsers">
+      <summary><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3z"/></svg></span>Browsers<span class="count">4 checks</span></summary>
+      <div class="group-body">
+        <ul class="check-list">
+          <li><strong>Browser versions</strong><span class="line">Whether Chrome, Edge and Firefox are up to date. Safari is updated with macOS.</span></li>
+          <li><strong>Browser extensions</strong><span class="line">Add-ons in Chrome, Edge, Brave, Vivaldi, Arc and Chromium that can read every site you visit or use other sensitive powers.</span></li>
+          <li><strong>Browser policies</strong><span class="line">Add-ons, home page, search engine and proxies forced onto your browsers from outside them.</span></li>
+          <li><strong>Browser native messaging hosts</strong><span class="line">Programs on this Mac that browser add-ons may start and talk to.</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="group" id="privacy">
+      <summary><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16.5 6.5l3 3M14 9l2 2"/></svg></span>Accounts, secrets and privacy<span class="count">7 checks</span></summary>
+      <div class="group-body">
+        <p>The optional file access watcher is set up from this group. See <a href="privacy.html#watcher">the watcher</a>.</p>
+        <ul class="check-list">
+          <li><strong>User accounts</strong><span class="line">The accounts on this Mac, which are administrators, and accounts hidden from the login window.</span></li>
+          <li><strong>Credentials on disk</strong><span class="line">Passwords, tokens and keys in plain files: cloud and developer logins, SSH keys without a passphrase, secrets in shell history.</span></li>
+          <li><strong>File access watcher</strong><span class="line">Whether the optional watcher is installed and running, and how much CPU it uses.</span></li>
+          <li><strong>Secret file access</strong><span class="line">With the watcher on: programs that read SSH keys, cloud logins, browser passwords or your keychain.</span></li>
+          <li><strong>Security events</strong><span class="line">Things malware often does, such as an SSH login or Gatekeeper blocking an app. With the watcher on, also a program started from a temporary folder, a new admin account and more, as they happen.</span></li>
+          <li><strong>Privacy permissions</strong><span class="line">Apps you've allowed to read all your files, control your Mac, or record the screen or keyboard.</span></li>
+          <li><strong>Keyboard event taps (keyloggers)</strong><span class="line">Programs that can see your keystrokes as you type.</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="group" id="ai-tools">
+      <summary><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>AI tools<span class="count">1 check</span></summary>
+      <div class="group-body">
+        <ul class="check-list">
+          <li><strong>AI tool servers (MCP)</strong><span class="line">The servers Claude Code, Claude Desktop, Cursor, Windsurf and VS Code start or connect to, and the ones that download the newest version of a package each time they start.</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="group" id="apps">
+      <summary><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M13 15h4"/></svg></span>Apps and developer tools<span class="count">5 checks</span></summary>
+      <div class="group-body">
+        <ul class="check-list">
+          <li><strong>Installed apps: updates and vulnerabilities</strong><span class="line">Your apps compared with their newest version and, for well-known apps, with public lists of security holes.</span></li>
+          <li><strong>App signatures and notarization</strong><span class="line">Whether each app is the one its developer published and Apple scanned.</span></li>
+          <li><strong>Homebrew packages</strong><span class="line">Tools installed with Homebrew, Homebrew itself and its settings, and extra package sources.</span></li>
+          <li><strong>Developer extensions and packages</strong><span class="line">Editor extensions and packages installed for all projects with npm, pip, cargo, gem, Go and .NET, including known malicious packages.</span></li>
+          <li><strong>Git hooks and settings</strong><span class="line">Scripts Git runs by itself in your code folders, and Git settings that start other programs.</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <h2 id="always">Shown with any group</h2>
+    <ul class="check-list">
+      <li><strong>MyFortress itself</strong><span class="line">With the watcher on: another program changing MyFortress's approvals or settings, and which program it was.</span></li>
+      <li><strong>Apps with many parts</strong><span class="line">One item for a developer whose app shows up in several checks, so you can approve it once.</span></li>
+    </ul>
+
+    <p>Some checks look things up online, and say so before you turn their group on. See <a href="privacy.html#sends">what MyFortress sends</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>MyFortress for macOS</p>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy.html">Privacy and permissions</a></li>
+      <li><a href="install.html">Install and FAQ</a></li>
+      <li><a href="whats-new.html">What's new</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
