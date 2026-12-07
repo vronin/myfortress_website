@@ -119,11 +119,12 @@
     </details>
 
     <details class="group" id="ai-tools">
-      <summary><span class="icon-wrap"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>AI tools<span class="count">2 checks</span></summary>
+      <summary><span class="icon-wrap"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>AI tools<span class="count">3 checks</span></summary>
       <div class="group-body">
         <ul class="check-list">
           <li><strong>AI tool servers (MCP)</strong><span class="line">The servers Claude Code, Claude Desktop, Cursor, Windsurf and VS Code start or connect to, and the ones that download the newest version of a package each time they start.</span></li>
           <li><strong>AI agent settings</strong><span class="line">Hooks and other commands in the settings of Claude Code, Codex, Gemini CLI, Cursor, VS Code and GitHub Copilot, and Grok, modes and allow lists that let them act without asking you, settings that send your sessions to another server, and variables that make the commands they run load other code. A command that downloads and runs a script is red.</span></li>
+          <li><strong>AI agent skills and plugins</strong><span class="line">The skills and plugins installed for Claude Code and Codex, read from their folders in your home folder, and what in each can run code: hooks, servers, scripts, programs and lines that tell the agent to download and run something. Text only is green, anything that runs is yellow, a compiled program or a link out of its folder is orange, and a risky command is red. A new one, or one whose code changed, waits for your approval; an update that changes only its text or version doesn't ask again.</span></li>
         </ul>
       </div>
     </details>
