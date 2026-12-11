@@ -7,7 +7,7 @@
 <title>Privacy and permissions - MyFortress</title>
 <meta name="description" content="What MyFortress reads on your Mac, what it sends, and why it asks for each permission.">
 <link rel="icon" href="icon.svg?v=a07c2ffdf2e7" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=90ca5a8d7988">
+<link rel="stylesheet" href="style.css?v=4478bf051c31">
 <!--
   checker/tests/site.rs compares the hosts marked with class "host" in the lookup table below with the table in
   docs/privacy.md (only the host names are tested, not the other words). A change to a lookup (checker/src/lookups.rs,
@@ -64,7 +64,7 @@
     </ul>
 
     <h2 id="reads">What it reads, on your Mac only</h2>
-    <p>The app runs as you, not as root. It reads your Mac's settings, lists of what is installed and running, the files that start programs, browser extensions, root certificates, user accounts and the permissions you have given apps. It reads the system log of the last 24 hours for password prompts and XProtect reports. It looks through temporary folders and your home folder for programs and archives that should not be there, and through the usual project folders (such as <code>~/work</code> and <code>~/src</code>) for git hooks. It reads the settings of AI tools (their MCP servers, and the settings of Claude Code, Codex, Gemini CLI, Cursor, VS Code and GitHub Copilot, and Grok) for the commands they run and the servers they use, and the folders of the skills and plugins installed for Claude Code and Codex for what in them can run code; it doesn't keep the API keys these files can hold.</p>
+    <p>The app runs as you, not as root. It reads your Mac's settings, lists of what is installed and running, the files that start programs, browser extensions, root certificates, user accounts and the permissions you have given apps. It reads the system log of the last 24 hours for password prompts and XProtect reports. It looks through temporary folders and your home folder for programs and archives that should not be there, and through the usual project folders (such as <code>~/work</code> and <code>~/src</code>) for git hooks, and for AI agent settings, servers and instruction files at the top of each repo there. It reads the settings of AI tools (their MCP servers, and the settings of Claude Code, Codex, Gemini CLI, Cursor, VS Code and GitHub Copilot, and Grok) for the commands they run and the servers they use, and the folders of the skills and plugins installed for Claude Code and Codex for what in them can run code; it doesn't keep the API keys these files can hold.</p>
     <p>It looks at the files where tools keep logins: for AWS, Google Cloud, Azure, GitHub, npm, PyPI, Docker, Cargo, Terraform, RubyGems, Vault, Hugging Face, Claude Code, Codex, OpenCode and Gemini CLI, plus <code>.netrc</code>, git credentials, the Kubernetes config and the private keys in <code>~/.ssh</code>. It checks whether a file holds a password or token, whether other accounts on your Mac can read it, whether a cloud login has expired, and whether an SSH key has a passphrase. It also looks for secrets left in files such as shell history and startup files, and reports which file and line. It hides the secret itself and does not store it.</p>
     <p>It sees whether a camera or the microphone is in use, and which apps use the microphone. It does not record sound or pictures: it only asks macOS whether they are on. macOS does not say which app uses a camera, so the camera alert names the apps using the microphone at that moment. It keeps a log of these alerts on your Mac and drops lines older than 90 days when the app starts.</p>
     <p>Its own notes are kept only on your Mac, in <code>~/Library/Application Support/MyFortress</code>: your approvals, its settings, the last results, a list of what changed in the last 365 days, and that camera and microphone log.</p>
@@ -117,11 +117,13 @@
     <ul class="plain">
       <li>the list of trusted root certificates (CCADB)</li>
       <li>CISA's list of exploited vulnerabilities</li>
-      <li>Apple's current macOS versions and its update catalog</li>
+      <li>Apple's current macOS versions and its update catalog, with the XProtect package descriptions it links to</li>
       <li>the Chrome, Edge and Firefox release lists, and the Firefox and Edge release dates</li>
       <li>Homebrew's formula and cask lists and its latest release</li>
     </ul>
-    <p>A fix you ask for runs your package manager (<code>brew</code>, <code>npm</code>, <code>pip</code> and so on) on your Mac, which talks to its own registry as when you run it yourself. MyFortress sends nothing for it. Links such as "Search the web" open in your browser only when you click them. There is no account, and MyFortress sends no usage data.</p>
+    <p>A fix you ask for runs your package manager (<code>brew</code>, <code>npm</code>, <code>pip</code> and so on) on your Mac, which talks to its own registry as when you run it yourself. MyFortress sends nothing for it. Links such as "Search the web" open in your browser only when you click them. There is no account, and MyFortress sends no usage data. "Copy diagnostics…" in Settings shows versions and counts for a bug report, and each check's error with paths, your account name and secrets hidden where MyFortress recognises them (an error can still name an item, such as a host it couldn't reach, so read it before you send it); it stays on your Mac until you paste it somewhere yourself.</p>
+    <h3>Updates</h3>
+    <p>Once a day, while "Check for updates once a day" is on in Settings (it is on at first, and the first check runs when MyFortress first starts), and when you click "Check for Updates…" or "Update…", MyFortress asks the website repo's latest release on GitHub for its update feed, <code>appcast.xml</code>. The request carries your IP address, the names and versions of MyFortress and of Sparkle, the updater it uses (<code>MyFortress/0.1.0 Sparkle/2.10.1</code>), and your preferred languages (<code>Accept-Language</code>, from macOS), as we saw in a try-out. It carries no cookie: MyFortress keeps none, so GitHub can't tell one day's request from the next by a cookie. Nothing about your Mac or the findings is sent. The new version is downloaded only when you choose to install it. Turning the switch off stops the daily request; "Check for Updates…" and "Update…" still ask when you click them.</p>
 
     <h2 id="permissions">What each permission is for</h2>
     <dl class="defs">

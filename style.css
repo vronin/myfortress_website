@@ -613,6 +613,17 @@ svg.app-chevron.open {
   stroke-linejoin: round;
 }
 
+.app-button {
+  flex: none;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 svg.app-more {
   width: 1.2rem;
   height: 1.2rem;

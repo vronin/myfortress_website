@@ -7,7 +7,7 @@
 <title>Checks - MyFortress</title>
 <meta name="description" content="Every check MyFortress runs on your Mac, group by group.">
 <link rel="icon" href="icon.svg?v=a07c2ffdf2e7" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=90ca5a8d7988">
+<link rel="stylesheet" href="style.css?v=4478bf051c31">
 <!--
   Every check, in the groups and order of checker/src/groups.rs, with the names the app shows (docs/checks/README.md).
   Each line follows the check's own explanation (`about` in its code) and its doc in docs/checks/. A new check or a
@@ -48,7 +48,7 @@
     <details class="group" id="macos" open>
       <summary><span class="icon-wrap"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>macOS protection<span class="count">5 checks</span></summary>
       <div class="group-body">
-        <p>Few items, clear answers.</p>
+        <p>macOS's own protections, such as FileVault, the firewall and macOS updates. Start here.</p>
         <ul class="check-list">
           <li><strong>System settings</strong><span class="line">FileVault, System Integrity Protection, Gatekeeper, the firewall and the check on downloaded files, and each app the firewall lets accept incoming connections.</span></li>
           <li><strong>macOS version and updates</strong><span class="line">This Mac's macOS version, whether automatic updates are on, and how long since it last restarted.</span></li>
@@ -119,12 +119,13 @@
     </details>
 
     <details class="group" id="ai-tools">
-      <summary><span class="icon-wrap"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>AI tools<span class="count">3 checks</span></summary>
+      <summary><span class="icon-wrap"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>AI tools<span class="count">4 checks</span></summary>
       <div class="group-body">
         <ul class="check-list">
           <li><strong>AI tool servers (MCP)</strong><span class="line">The servers Claude Code, Claude Desktop, Cursor, Windsurf and VS Code start or connect to, and the ones that download the newest version of a package each time they start.</span></li>
           <li><strong>AI agent settings</strong><span class="line">Hooks and other commands in the settings of Claude Code, Codex, Gemini CLI, Cursor, VS Code and GitHub Copilot, and Grok, modes and allow lists that let them act without asking you, settings that send your sessions to another server, and variables that make the commands they run load other code. A command that downloads and runs a script is red.</span></li>
           <li><strong>AI agent skills and plugins</strong><span class="line">The skills and plugins installed for Claude Code and Codex, read from their folders in your home folder, and what in each can run code: hooks, servers, scripts, programs and lines that tell the agent to download and run something. Text only is green, anything that runs is yellow, a compiled program or a link out of its folder is orange, and a risky command is red. A new one, or one whose code changed, waits for your approval; an update that changes only its text or version doesn't ask again.</span></li>
+          <li><strong>AI agent files in your repos</strong><span class="line">Agent settings, servers, tasks that run when a folder opens, and hidden characters in instruction files, inside the git repos in your code folders. A repo you clone can carry these files, and the agent loads them when you open it.</span></li>
         </ul>
       </div>
     </details>
