@@ -42,18 +42,19 @@
     <!-- Generated from docs/whats-new.md by checker/tests/whats_new.rs; never edit by hand (see "Releases" in docs/development.md). -->
     <!-- whats-new:start -->
     <h2 id="d-2026-12-17">17 December 2026</h2>
-    <p>A later build: more of what ordinary apps do on their own is yellow on the first scan, not red, and macOS's own services ask nothing.</p>
+    <p>Later builds today: opening Chrome or Spotify no longer turns anything orange, MyFortress no longer flags itself, and an app's own helpers count once, under the app. Settings asks once to reinstall the watcher.</p>
     <h3>Highlights</h3>
     <ul>
-      <li>A notarized app's own Full Disk Access, Accessibility, key reading and system extension are yellow on the first scan, not red (Grammarly, iTerm, Tailscale).</li>
-      <li>1Password's browser helpers from the Mac App Store are yellow, not red.</li>
-      <li>An extension you already had, your own plain git hook and a VPN's private DNS domain are yellow on the first scan, not red.</li>
-      <li>macOS's own Bonjour and Continuity services (mDNSResponder, rapportd) are green on their ports, like Kerberos.</li>
-      <li>An old restart is yellow while a macOS update waits, since the update restarts the Mac; otherwise it says &quot;Restart this Mac&quot;.</li>
+      <li>Chrome and Spotify updating their own files is green, not an orange &quot;removed the download quarantine&quot;.</li>
+      <li>MyFortress no longer flags itself: its watcher with Full Disk Access, and its own reads after you first opened it from the disk image, are green.</li>
+      <li>An app's own helpers count once, under the app (Grammarly's helpers), and a vendor's own helpers are green (Logitech Options+'s updater, Acrobat's browser helper).</li>
+      <li>AirPlay Receiver is green when it only accepts your own devices (&quot;Current User&quot;, the macOS default).</li>
+      <li>Getting Started's Full Disk Access card: numbered steps for your macOS version, and after Relaunch it opens on the card and says whether access is given.</li>
     </ul>
     <h3>Other fixes and improvements</h3>
     <ul>
-      <li>Chrome's update script is no longer a new orange item at each Chrome update.</li>
+      <li>A root certificate that came with macOS is no longer red, the window opens in front, and an item is checked again when you come back from its app.</li>
+      <li>Earlier today: a notarized app's own permissions, your own extensions, git hooks and VPN DNS are yellow on the first scan, not red.</li>
     </ul>
     <h2 id="d-2026-12-16">16 December 2026</h2>
     <p>MyFortress 0.7.1: no more red or orange for what almost every Mac has, such as your own keyboard and mouse, Zoom sharing your screen, and Chrome updating itself. 0.7 came out earlier today, with less noise on a Mac with the usual apps.</p>
