@@ -390,7 +390,7 @@ kbd {
   }
 }
 
-/* The example: one check's page as the app's window draws it (MainWindow.swift CheckDetail, FindingCard.swift). It
+/* The example: one check's page as the app's window draws it (CheckDetail.swift, FindingCard.swift). It
    is built here, it is not a screenshot. */
 
 .example {

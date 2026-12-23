@@ -7,7 +7,7 @@
 <title>Install and FAQ - MyFortress</title>
 <meta name="description" content="What MyFortress needs, how to install and remove it, and answers to common questions.">
 <link rel="icon" href="icon.svg?v=a07c2ffdf2e7" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=4478bf051c31">
+<link rel="stylesheet" href="style.css?v=8ecf790a4d13">
 <!--
   The requirements, steps and uninstall steps follow docs/app.md, docs/watcher.md and docs/development.md. The download
   is the newest release in vronin/myfortress_website (docs/development.md, "Releases").
@@ -25,8 +25,6 @@
         <li><a href="checks.html">Checks</a></li>
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="install.html" aria-current="page">Install</a></li>
-        <li><a href="others.html">Other tools</a></li>
-        <li><a href="whats-new.html">What's new</a></li>
       </ul>
     </nav>
   </div>
@@ -56,9 +54,6 @@
       <li>macOS 26.5 or later, on a Mac with Apple silicon.</li>
       <li>An admin password, only if you install the optional file access watcher.</li>
     </ul>
-    <div class="note">
-      <p><strong>Where it stands today.</strong> MyFortress is a prototype. It has been tried on one Mac, which runs macOS 27, and some checks only on made-up test data, not on a Mac with the problem they look for. Its uninstall leaves its Full Disk Access entries for you to remove by hand (see <a href="#uninstall">Uninstall</a>).</p>
-    </div>
 
     <h2 id="install">Install</h2>
     <ol class="steps">
@@ -79,7 +74,7 @@
     <h2 id="uninstall">Uninstall</h2>
     <p>MyFortress removes itself from its Settings. It removes the file access watcher and what it found, if you installed it, and its update downloads and caches, turns off "Start at login", moves the app to the Trash and quits. If you ask, it also deletes your approvals, history, settings, the backups MyFortress made before changing a certificate file or distrusting a certificate, and the app's preferences. It does not remove its Full Disk Access entries: step 4 does that.</p>
     <ol class="steps">
-      <li>Click its menu bar icon and choose Open MyFortress… (or Getting Started…, if you haven't turned on a group yet) to open the MyFortress window. Then, in the menu at the top of the screen, choose MyFortress, then Settings (<kbd>⌘,</kbd>). That menu is there only while the window is open.</li>
+      <li>Click its menu bar icon and choose Open MyFortress… to open the MyFortress window. Then, in the menu at the top of the screen, choose MyFortress, then Settings (<kbd>⌘,</kbd>). That menu is there only while the window is open.</li>
       <li>Click "Uninstall MyFortress…" at the bottom. The dialog lists what will be removed and what is kept. To delete your approvals, history and settings too, uncheck "Keep my approvals, history and settings". This can't be undone.</li>
       <li>Click Uninstall. If the file access watcher or what it found is there, macOS asks for your admin password once. Then MyFortress moves itself to the Trash and quits. If it can't (for example, it runs from the disk image or wasn't moved out of Downloads), or it couldn't turn off its login item, it tells you what to do by hand. If you cancel the password prompt, nothing is removed, and MyFortress starts again when you close the dialog.</li>
       <li>In System Settings, Privacy &amp; Security, Full Disk Access, remove the entries for MyFortress and, if you installed the watcher, MyFortress Watcher.</li>
@@ -132,8 +127,6 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="checks.html">Checks</a></li>
       <li><a href="privacy.html">Privacy and permissions</a></li>
-      <li><a href="others.html">Other tools</a></li>
-      <li><a href="whats-new.html">What's new</a></li>
     </ul>
   </div>
 </footer>

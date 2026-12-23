@@ -7,10 +7,10 @@
 <title>MyFortress - see what changed on your Mac, and who changed it</title>
 <meta name="description" content="Your AI agents, installers and packages change your Mac all day. MyFortress checks it, lets you approve what you expect once, and tells you only about what is new.">
 <link rel="icon" href="icon.svg?v=a07c2ffdf2e7" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=4478bf051c31">
+<link rel="stylesheet" href="style.css?v=8ecf790a4d13">
 <!--
-  The site is five pages of plain HTML sharing style.css: Home (this page), checks.html, privacy.html, install.html and
-  whats-new.html. Each page repeats the same nav. checker/tests/site.rs pins that nothing loads from another site,
+  The site is four pages of plain HTML sharing style.css: Home (this page), checks.html, privacy.html and
+  install.html. Each page repeats the same nav. checker/tests/site/ pins that nothing loads from another site,
   that every page's nav links to every page, that every #anchor and page.html#anchor exists, and that the lookup
   hosts on privacy.html match docs/privacy.md. Every claim on this page must be backed by a check's doc in
   docs/checks/, docs/app.md or docs/privacy.md (read by hand, not tested). Weaknesses of today's build are stated on
@@ -29,8 +29,6 @@
         <li><a href="checks.html">Checks</a></li>
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="install.html">Install</a></li>
-        <li><a href="others.html">Other tools</a></li>
-        <li><a href="whats-new.html">What's new</a></li>
       </ul>
     </nav>
   </div>
@@ -118,7 +116,7 @@
       </li>
       <li>
         <h3>It tells you what's new</h3>
-        <p>New startup items and new orange or red items send a notification, and so do events such as a password prompt or a new USB device. Everything else waits in the menu bar.</p>
+        <p>New startup items and new orange or red items send a notification, and so do events such as a password prompt or a new USB device. Everything else waits in the MyFortress window, one click from the menu bar.</p>
       </li>
     </ol>
     <ul class="legend" aria-label="What the colors mean">
@@ -221,7 +219,7 @@
       </li>
       <li>
         <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>
-        <div><strong>Nothing about your apps leaves your Mac until you say so.</strong><span class="line">Some checks look up what you have installed online, for example known vulnerabilities in your apps. They run only for the groups you turn on, and each lookup has its own switch.</span></div>
+        <div><strong>It looks up your apps online only to check them.</strong><span class="line">To find known security holes and newer versions, some checks send the names or versions of what you have installed to outside services, such as the US vulnerability database. They run only for the groups you turn on, and each lookup has its own switch.</span></div>
       </li>
       <li>
         <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>
@@ -229,7 +227,6 @@
       </li>
     </ul>
     <p><a class="link-more" href="privacy.html">Privacy and permissions</a></p>
-    <p><a class="link-more" href="others.html">Other tools, and when to use them instead</a></p>
   </div>
 </section>
 
@@ -253,8 +250,6 @@
       <li><a href="checks.html">Checks</a></li>
       <li><a href="privacy.html">Privacy and permissions</a></li>
       <li><a href="install.html">Install and FAQ</a></li>
-      <li><a href="others.html">Other tools</a></li>
-      <li><a href="whats-new.html">What's new</a></li>
     </ul>
   </div>
 </footer>
