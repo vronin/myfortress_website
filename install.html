@@ -52,7 +52,7 @@
     <h2 id="requirements">Requirements</h2>
     <ul class="plain">
       <li>macOS 26.5 or later, on a Mac with Apple silicon.</li>
-      <li>An admin password, only if you install the optional file access watcher.</li>
+      <li>An admin password, only if you install the optional file access watcher (MyFortress Helper as root), offered at the end of setup.</li>
     </ul>
 
     <h2 id="install">Install</h2>
@@ -63,7 +63,7 @@
       <li>Eject the disk image: in a Finder window's sidebar, click the eject button next to MyFortress. You can then move MyFortress.dmg to the Trash.</li>
       <li>Open MyFortress from Applications. The first time, macOS asks whether you want to open it and says Apple checked it for malicious software and found none. Click <strong>Open</strong>. See <a href="#gatekeeper">why it asks</a>.</li>
       <li>It opens on Getting Started, and its castle icon appears in the menu bar. On this first launch it also adds itself to your Login Items, so it starts when you log in. To turn that off, choose MyFortress, then Settings, in the menu at the top of the screen (it is there while the MyFortress window is open), and turn off "Start at login".</li>
-      <li>macOS asks if MyFortress may send notifications. Some checks also ask for Full Disk Access. See <a href="privacy.html#permissions">what each permission is for</a>.</li>
+      <li>macOS asks if MyFortress may send notifications. Some checks read more with Full Disk Access, which MyFortress offers once every group is on. See <a href="privacy.html#permissions">what each permission is for</a>.</li>
       <li>Turn on one group at a time, starting with the easiest. Look at what it finds, approve only what you recognize as yours, then turn on the next group.</li>
     </ol>
 
@@ -72,16 +72,16 @@
     <p>If macOS instead says it can't check MyFortress, or that it is damaged, don't open it: move it to the Trash and download it again from the newest release.</p>
 
     <h2 id="uninstall">Uninstall</h2>
-    <p>MyFortress removes itself from its Settings. It removes the file access watcher and what it found, if you installed it, and its update downloads and caches, turns off "Start at login", moves the app to the Trash and quits. If you ask, it also deletes your approvals, history, settings, the backups MyFortress made before changing a certificate file or distrusting a certificate, and the app's preferences. It does not remove its Full Disk Access entries: step 4 does that.</p>
+    <p>MyFortress removes itself from its Settings. It removes MyFortress Helper and what it found, if you installed it, and its update downloads and caches, turns off "Start at login", moves the app to the Trash and quits. If you ask, it also deletes your approvals, history, settings, the backups MyFortress made before changing a certificate file or distrusting a certificate, and the app's preferences. It does not remove its Full Disk Access entries: step 4 does that.</p>
     <ol class="steps">
       <li>Click its menu bar icon and choose Open MyFortress… to open the MyFortress window. Then, in the menu at the top of the screen, choose MyFortress, then Settings (<kbd>⌘,</kbd>). That menu is there only while the window is open.</li>
       <li>Click "Uninstall MyFortress…" at the bottom. The dialog lists what will be removed and what is kept. To delete your approvals, history and settings too, uncheck "Keep my approvals, history and settings". This can't be undone.</li>
-      <li>Click Uninstall. If the file access watcher or what it found is there, macOS asks for your admin password once. Then MyFortress moves itself to the Trash and quits. If it can't (for example, it runs from the disk image or wasn't moved out of Downloads), or it couldn't turn off its login item, it tells you what to do by hand. If you cancel the password prompt, nothing is removed, and MyFortress starts again when you close the dialog.</li>
-      <li>In System Settings, Privacy &amp; Security, Full Disk Access, remove the entries for MyFortress and, if you installed the watcher, MyFortress Watcher.</li>
+      <li>Click Uninstall. If MyFortress Helper or what it found is there, macOS asks for your admin password once. Then MyFortress moves itself to the Trash and quits. If it can't (for example, it runs from the disk image or wasn't moved out of Downloads), or it couldn't turn off its login item, it tells you what to do by hand. If you cancel the password prompt, nothing is removed, and MyFortress starts again when you close the dialog.</li>
+      <li>In System Settings, Privacy &amp; Security, Full Disk Access, remove the entries for MyFortress Helper and MyFortress (and MyFortress Watcher, its old name, if it is listed).</li>
     </ol>
     <p>If MyFortress doesn't open, a command inside the app does the same, except that you turn off its login item and remove the app yourself. Open Terminal and run this command. It only lists what it would remove, and removes nothing.</p>
     <pre><code>/Applications/MyFortress.app/Contents/MacOS/myfortress uninstall</code></pre>
-    <p>Then run it with <code>--yes</code> to remove the file access watcher and what it found, and MyFortress's update downloads and caches. If the watcher or what it found is still there, it asks for your admin password once. Your approvals, history and settings stay.</p>
+    <p>Then run it with <code>--yes</code> to remove MyFortress Helper and what it found, and MyFortress's update downloads and caches. If MyFortress Helper or what it found is still there, it asks for your admin password once. Your approvals, history and settings stay.</p>
     <pre><code>/Applications/MyFortress.app/Contents/MacOS/myfortress uninstall --yes</code></pre>
     <p>To also delete your approvals, history, settings, the backups and the app's preferences, add <code>--delete-data</code> instead. This can't be undone.</p>
     <pre><code>/Applications/MyFortress.app/Contents/MacOS/myfortress uninstall --yes --delete-data</code></pre>
