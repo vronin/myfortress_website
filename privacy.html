@@ -7,7 +7,7 @@
 <title>Privacy and permissions - MyFortress</title>
 <meta name="description" content="What MyFortress reads on your Mac, what it sends, and why it asks for each permission.">
 <link rel="icon" href="icon.svg?v=a07c2ffdf2e7" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=8ecf790a4d13">
+<link rel="stylesheet" href="style.css?v=8190d2cbb8e6">
 <!--
   checker/tests/site/ compares the hosts marked with class "host" in the lookup table below with the table in
   docs/privacy.md (only the host names are tested, not the other words). A change to a lookup (checker/src/lookups.rs,
@@ -145,7 +145,7 @@
     <h2 id="watcher">The file access watcher (optional)</h2>
     <p>The watcher is a small extra program: MyFortress Helper, running as root. Getting Started offers to install it at the end of setup, once every group of checks is on and MyFortress Helper has Full Disk Access. It shows which programs read secret files, such as SSH keys, cloud credentials, AI coding tools' logins, browser cookies and password files and your keychain folder. It records which program did it, not what is in the file. Claude Code reading its own login isn't recorded. A program that reads two or more kinds of secret files within a minute shows in red, with a notification; Docker and Kubernetes logins count as one kind. A program signed by a developer or installed by Homebrew that reads them itself needs three kinds within a minute, or browser data and keychains together, except script interpreters, network tools and AI agents. Reads of the Codex, OpenCode and Gemini CLI logins don't count for this: those tools read them all the time and can't yet be told apart from other programs.</p>
     <p>It also sees security events as they happen, such as a program started from an odd place, a new admin account, or another program changing MyFortress's own approvals and settings.</p>
-    <p>It also copies the startup files in /Library/LaunchDaemons and /Library/LaunchAgents and checks who signed the programs they start, so the Startup items check can check the ones it can't read itself. The copy, with those signers' names, stays on this Mac, readable only by root and you.</p>
+    <p>It also copies the startup files in /Library/LaunchDaemons and /Library/LaunchAgents and checks who signed the programs they start, so the Startup items check can check the ones it can't read itself. The copy, with those signers' names, stays on this Mac, readable only by root and you. So a startup file there that only root could read, for example one holding a program's password, can then be read by you and the programs you run.</p>
     <ul class="plain">
       <li><strong>It only observes.</strong> Nothing is paused or blocked.</li>
       <li><strong>It runs as root,</strong> because macOS reports these events only to programs running as root. Installing it asks for your admin password.</li>

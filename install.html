@@ -7,7 +7,7 @@
 <title>Install and FAQ - MyFortress</title>
 <meta name="description" content="What MyFortress needs, how to install and remove it, and answers to common questions.">
 <link rel="icon" href="icon.svg?v=a07c2ffdf2e7" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=8ecf790a4d13">
+<link rel="stylesheet" href="style.css?v=8190d2cbb8e6">
 <!--
   The requirements, steps and uninstall steps follow docs/app.md, docs/watcher.md and docs/development.md. The download
   is the newest release in vronin/myfortress_website (docs/development.md, "Releases").
@@ -57,7 +57,9 @@
 
     <h2 id="install">Install</h2>
     <ol class="steps">
-      <li><a href="https://github.com/vronin/myfortress_website/releases/latest/download/MyFortress.dmg">Download MyFortress.dmg</a> (the Download button on this site's Home page gives the same file) from the <a href="https://github.com/vronin/myfortress_website/releases/latest">newest release</a>. Download MyFortress only from there.</li>
+      <li><a href="https://github.com/vronin/myfortress_website/releases/latest/download/MyFortress.dmg">Download MyFortress.dmg</a> (the Download button on this site's Home page gives the same file) from the <a href="https://github.com/vronin/myfortress_website/releases/latest">newest release</a>. Download MyFortress only from this site's releases.
+        <p id="test-builds">Test builds (not stable): a new one is made about once a day, like a nightly build, to try what's coming. They may have bugs. They are on the <a href="https://github.com/vronin/myfortress_website/releases">releases page</a>, marked Pre-release. A test build isn't updated to the next one: download each new one from there. It may offer you the next stable version; installing it takes you back to stable. For everyday use, download the stable version above.</p>
+      </li>
       <li>Optional: check the download before you drag MyFortress out of it. Also <a href="https://github.com/vronin/myfortress_website/releases/latest/download/MyFortress.dmg.sha256">download MyFortress.dmg.sha256</a> into your Downloads folder. In Terminal, in your Downloads folder, run <code>shasum -a 256 -c MyFortress.dmg.sha256</code>. It should print "MyFortress.dmg: OK". If an older MyFortress.dmg or MyFortress.dmg.sha256 was already there, your browser saved the new one under another name: move the old ones to the Trash and download again. If Safari already opened the disk image on its own, that's fine: opening it runs nothing.</li>
       <li>Double-click MyFortress.dmg, unless it is already open. A window opens with MyFortress and your Applications folder. Drag MyFortress onto Applications.</li>
       <li>Eject the disk image: in a Finder window's sidebar, click the eject button next to MyFortress. You can then move MyFortress.dmg to the Trash.</li>

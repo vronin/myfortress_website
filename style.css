@@ -362,6 +362,13 @@ kbd {
   content: " →";
 }
 
+/* A small line under a row of buttons (VIC-673: the test builds link). */
+.actions-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
 /* Hero */
 
 .hero {
