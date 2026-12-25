@@ -133,7 +133,7 @@
         <ul class="plain">
           <li><strong>Privacy permissions</strong>, to read macOS's two databases of the permissions you gave apps.</li>
           <li><strong>Other startup and injection points</strong>, to read macOS's database of login items and background items.</li>
-          <li><strong>Signs of active compromise</strong>, to look in your Desktop, Documents and Downloads folders for copies of keychains or browser data.</li>
+          <li><strong>Signs of active compromise</strong>, to look in your Desktop, Documents, Downloads, Music, Pictures and Movies folders for copies of keychains or browser data.</li>
           <li><strong>Browser extensions</strong> and <strong>Browser native messaging hosts</strong>, when macOS keeps a browser's folders from the app.</li>
         </ul>
         <p>You give it to MyFortress Helper, the part of MyFortress that reads these. In System Settings, Privacy &amp; Security, Full Disk Access, click +, press Command-Shift-G, paste the folder MyFortress shows (/Users/you/Library/Application Support/MyFortress, or /Library/PrivilegedHelperTools once the watcher is installed), and press Return, then choose MyFortress Helper and click Open. On macOS 27.3 and later, click Bypass System Protections when asked and confirm each warning. Then come back to MyFortress. On macOS 27.3 and later, if you chose folders instead, MyFortress Helper is under Files &amp; Folders: remove it there with −, then add it again under Full Disk Access.</p>
@@ -150,7 +150,7 @@
       <li><strong>It only observes.</strong> Nothing is paused or blocked.</li>
       <li><strong>It runs as root,</strong> because macOS reports these events only to programs running as root. Installing it asks for your admin password.</li>
       <li><strong>It needs its own Full Disk Access,</strong> which you allow by hand for "MyFortress Helper" in System Settings. On macOS 27.3 and later, click Bypass System Protections when asked and confirm each warning; if you chose folders instead, remove it under Files &amp; Folders with − and add it again under Full Disk Access.</li>
-      <li><strong>It shows its own cost.</strong> The File access watcher check shows its CPU use, and turns yellow above a quarter of one CPU core.</li>
+      <li><strong>It shows its own cost.</strong> The MyFortress page shows MyFortress Helper's CPU use, and turns yellow above a quarter of one CPU core.</li>
       <li><strong>Without it,</strong> the app still works, but it does not see these reads, and it sees fewer security events, later.</li>
     </ul>
     <p>To remove the watcher, open Terminal and run this command. It asks for your admin password, then stops and removes the watcher:</p>
